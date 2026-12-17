@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Péter — szoftvermérnök, PEPO AI Team. Vulkanikus parallax portré.">
+  <title>Péter · PEPO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#bemutatkozas">Ugrás a tartalomhoz</a>
+
+  <canvas id="volcano" class="volcano" aria-hidden="true"></canvas>
+  <div class="ash" aria-hidden="true"></div>
+
+  <div class="top-banner" role="banner">juhasz egy faszfej</div>
+
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#top">PEPO</a>
+    <button
+      type="button"
+      class="nav__toggle"
+      id="navToggle"
+      aria-expanded="false"
+      aria-controls="navMenu"
+      aria-label="Menü megnyitása"
+    >
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav__menu" id="navMenu" aria-label="Fő navigáció">
+      <a href="#bemutatkozas" data-section="bemutatkozas">Rólam</a>
+      <a href="#projektek" data-section="projektek">Projektek</a>
+      <a href="#kapcsolat" data-section="kapcsolat" class="nav__cta">Kapcsolat</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Portré">
+      <div class="hero__heat" data-speed="0.12" aria-hidden="true"></div>
+      <div class="hero__mid" data-speed="0.32" aria-hidden="true">
+        <svg class="hero__portrait" viewBox="0 0 640 800" role="img" aria-label="Absztrakt portré">
+          <defs>
+            <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#d4a574"/>
+              <stop offset="100%" stop-color="#8a5a3c"/>
+            </linearGradient>
+            <linearGradient id="shade" x1="0.2" y1="0" x2="0.9" y2="1">
+              <stop offset="0%" stop-color="#1a0a06" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#0a0402" stop-opacity="0.65"/>
+            </linearGradient>
+            <linearGradient id="ember" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ff6b1a"/>
+              <stop offset="100%" stop-color="#7a1a00"/>
+            </linearGradient>
+          </defs>
+          <rect width="640" height="800" fill="#1a0e0a"/>
+          <ellipse cx="320" cy="760" rx="260" ry="90" fill="#0d0604"/>
+          <path d="M180 720 C180 420 210 250 320 220 C430 250 460 420 460 720 Z" fill="url(#skin)"/>
+          <path d="M180 720 C180 420 210 250 320 220 C430 250 460 420 460 720 Z" fill="url(#shade)"/>
+          <path d="M200 300 C240 140 400 120 440 300 C420 210 360 180 320 185 C280 180 220 210 200 300 Z" fill="#140804"/>
+          <ellipse cx="275" cy="360" rx="18" ry="10" fill="#1a0c08"/>
+          <ellipse cx="365" cy="360" rx="18" ry="10" fill="#1a0c08"/>
+          <path d="M300 430 C315 445 335 445 350 430" fill="none" stroke="#6a4030" stroke-width="6" stroke-linecap="round"/>
+          <path d="M240 620 C280 560 360 560 400 620 L420 760 L220 760 Z" fill="url(#ember)"/>
+        </svg>
+      </div>
+      <div class="hero__copy" data-speed="0.5">
+        <p class="hero__brand">PEPO</p>
+        <h1 class="hero__title">Péter</h1>
+        <p class="hero__lead">Szoftvermérnök. Helyi AI-csapatot építek — CLI, router, több motor egy magyar felületen.</p>
+        <div class="hero__actions">
+          <a class="btn btn--solid" href="#kapcsolat">Írj nekem</a>
+          <a class="btn btn--ghost" href="#projektek">Projektek</a>
+        </div>
+      </div>
+      <div class="hero__grain" aria-hidden="true"></div>
+    </section>
+
+    <section class="panel panel--about" id="bemutatkozas">
+      <div class="panel__veil" aria-hidden="true"></div>
+      <div class="panel__inner">
+        <h2>Rólam</h2>
+        <p class="panel__text">
+          Magyarul kérek, angolul dolgozom a gépekkel. A PEPO AI Team a saját Mac-emen futó
+          útválasztó: egyszerű kérdéshez könnyű modell, kódhoz Cursor, diagnózishoz Claude —
+          egy helyen, Dockból és iPhone-ról is.
+        </p>
+        <ul class="traits">
+          <li>macOS · Python · web</li>
+          <li>ügynökök és CLI</li>
+          <li>gyors végrehajtás, kevés terv</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel panel--work" id="projektek">
+      <div class="panel__veil panel__veil--dark" aria-hidden="true"></div>
+      <div class="panel__inner">
+        <h2>Kiemelt projektek</h2>
+        <ol class="work">
+          <li>
+            <span class="work__index">01</span>
+            <div>
+              <h3>PEPO AI Team</h3>
+              <p>Helyi HTTP-router és Telegram-bot több AI-motorral, magyar válaszokkal.</p>
+            </div>
+          </li>
+          <li>
+            <span class="work__index">02</span>
+            <div>
+              <h3>PEPO CLI</h3>
+              <p>Terminál kliens streameléssel, előzményekkel, módváltással és csatolmányokkal.</p>
+            </div>
+          </li>
+          <li>
+            <span class="work__index">03</span>
+            <div>
+              <h3>Restore &amp; backup</h3>
+              <p>Titokmentes GitHub-repo, titkosított mentés, újratelepítési restore-kit.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="panel panel--contact" id="kapcsolat">
+      <div class="panel__veil panel__veil--ember" aria-hidden="true"></div>
+      <div class="panel__inner panel__inner--center">
+        <h2>Kapcsolat</h2>
+        <p class="panel__text">Ha együtt dolgoznál, vagy megnyitnád a portfóliót — írj egy sort.</p>
+        <a class="btn btn--solid btn--lg" href="mailto:hello@pepo.local?subject=PEPO%20portré">hello@pepo.local</a>
+        <p class="panel__note">Cseréld le az e-mailt a saját címedre a <code>index.html</code>-ben.</p>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" class="to-top" id="toTop" aria-label="Vissza a tetejére" hidden>↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
