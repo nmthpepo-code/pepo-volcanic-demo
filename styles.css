@@ -76,8 +76,15 @@ a {
   text-transform: uppercase;
   color: var(--foam);
   background: linear-gradient(90deg, #5a0a00, var(--lava), #5a0a00);
+  background-size: 200% 100%;
+  animation: banner-flow 8s linear infinite;
   text-shadow: 0 0 18px var(--glow);
   border-bottom: 1px solid color-mix(in srgb, var(--ember) 55%, transparent);
+}
+
+@keyframes banner-flow {
+  from { background-position: 0% 50%; }
+  to { background-position: 200% 50%; }
 }
 
 /* —— Fixed volcanic canvas —— */
@@ -110,9 +117,42 @@ a {
   to { transform: translateY(-40px); }
 }
 
+.heat-cursor {
+  position: fixed;
+  z-index: 1;
+  width: min(42vw, 420px);
+  height: min(42vw, 420px);
+  left: 50%;
+  top: 70%;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 110, 20, 0.22) 0%, rgba(255, 40, 0, 0.08) 42%, transparent 70%);
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+  transition: opacity 0.4s;
+}
+
+.erupt-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 58% 32%, rgba(255, 160, 40, 0.28), transparent 48%);
+  opacity: 0;
+  transition: opacity 0.12s linear;
+}
+
+.erupt-flash.is-on {
+  opacity: 1;
+}
+
 main {
   position: relative;
   z-index: 2;
+}
+
+main section[id] {
+  scroll-margin-top: calc(var(--banner-h) + var(--nav-h));
 }
 
 /* —— Nav —— */
@@ -191,15 +231,24 @@ main {
   text-transform: uppercase;
 }
 
-.nav__menu a {
+.nav__menu > a,
+.nav__drop-btn {
   text-decoration: none;
   opacity: 0.75;
   position: relative;
   padding: 0.35rem 0;
   transition: opacity 0.2s, color 0.2s;
+  color: inherit;
+  background: none;
+  border: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
 }
 
-.nav__menu a::after {
+.nav__menu > a::after,
+.nav__drop-btn::after {
   content: "";
   position: absolute;
   left: 0;
@@ -212,15 +261,87 @@ main {
   transition: transform 0.3s var(--ease);
 }
 
-.nav__menu a:hover,
-.nav__menu a.is-active {
+.nav__menu > a:hover,
+.nav__menu > a.is-active,
+.nav__drop-btn:hover,
+.nav__drop.is-open .nav__drop-btn,
+.nav__drop-btn.is-active {
   opacity: 1;
   color: var(--ember);
 }
 
-.nav__menu a.is-active::after,
-.nav__menu a:hover::after {
+.nav__menu > a.is-active::after,
+.nav__menu > a:hover::after,
+.nav__drop-btn:hover::after,
+.nav__drop.is-open .nav__drop-btn::after,
+.nav__drop-btn.is-active::after {
   transform: scaleX(1);
+}
+
+.nav__drop {
+  position: relative;
+}
+
+.nav__drop-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav__chevron {
+  width: 0.7rem;
+  height: 0.5rem;
+  transition: transform 0.25s var(--ease);
+}
+
+.nav__drop.is-open .nav__chevron {
+  transform: rotate(180deg);
+}
+
+.nav__drop-panel {
+  position: absolute;
+  top: calc(100% + 0.55rem);
+  left: 50%;
+  min-width: 13.5rem;
+  padding: 0.45rem 0;
+  background: color-mix(in srgb, var(--ink) 92%, #3a1008);
+  border: 1px solid color-mix(in srgb, var(--lava) 45%, transparent);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 24px var(--glow);
+  transform: translateX(-50%) translateY(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.25s var(--ease);
+}
+
+.nav__drop.is-open .nav__drop-panel {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.nav__drop-panel[hidden] {
+  display: none;
+}
+
+.nav__drop.is-open .nav__drop-panel[hidden] {
+  display: block;
+}
+
+.nav__drop-panel a {
+  display: block;
+  padding: 0.7rem 1rem;
+  text-decoration: none;
+  color: var(--foam);
+  opacity: 0.85;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s, opacity 0.2s;
+}
+
+.nav__drop-panel a:hover,
+.nav__drop-panel a:focus-visible {
+  background: color-mix(in srgb, var(--lava) 22%, transparent);
+  color: var(--ember);
+  opacity: 1;
 }
 
 .nav__cta {
@@ -289,7 +410,7 @@ main {
 .hero__copy {
   position: relative;
   z-index: 2;
-  padding: clamp(5.5rem, 14vh, 8rem) clamp(1.25rem, 4vw, 3rem) clamp(2rem, 6vh, 3.5rem);
+  padding: calc(var(--banner-h) + var(--nav-h) + 1.2rem) clamp(1.25rem, 4vw, 3rem) clamp(2rem, 6vh, 3.5rem);
   max-width: 38rem;
   will-change: transform;
   animation: fade-up 0.9s 0.15s var(--ease) both;
@@ -502,6 +623,7 @@ main {
   align-items: start;
   padding-top: 1.25rem;
   border-top: 1px solid color-mix(in srgb, var(--lava) 28%, transparent);
+  scroll-margin-top: calc(var(--banner-h) + var(--nav-h) + 0.75rem);
 }
 
 .work__index {
@@ -524,6 +646,22 @@ main {
   opacity: 0.82;
   max-width: 34rem;
   color: var(--muted);
+}
+
+.site-foot {
+  position: relative;
+  z-index: 2;
+  padding: 1.25rem 1.25rem 2rem;
+  text-align: center;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--ink) 88%, #2a0800));
+}
+
+.site-foot p {
+  margin: 0;
 }
 
 .to-top {
@@ -609,7 +747,8 @@ main {
     align-items: stretch;
     gap: 0;
     padding: calc(var(--nav-h) + 1rem) 1.25rem 1.5rem;
-    background: color-mix(in srgb, var(--ink) 94%, #3a1008);
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--ink) 94%, #3a1008), color-mix(in srgb, #1a0804 96%, #5a1400));
     border-bottom: 1px solid color-mix(in srgb, var(--lava) 40%, transparent);
     transform: translateY(-110%);
     opacity: 0;
@@ -624,10 +763,42 @@ main {
     pointer-events: auto;
   }
 
-  .nav__menu a {
+  .nav__menu > a,
+  .nav__drop-btn {
     padding: 1rem 0;
     border-bottom: 1px solid color-mix(in srgb, var(--foam) 12%, transparent);
     font-size: 0.95rem;
+    width: 100%;
+    text-align: left;
+  }
+
+  .nav__drop-panel {
+    position: static;
+    left: auto;
+    top: auto;
+    min-width: 0;
+    transform: none;
+    opacity: 1;
+    pointer-events: none;
+    max-height: 0;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    transition: max-height 0.3s var(--ease);
+  }
+
+  .nav__drop.is-open .nav__drop-panel {
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+    max-height: 14rem;
+  }
+
+  .nav__drop-panel a {
+    padding: 0.7rem 0.25rem 0.7rem 0.9rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--foam) 8%, transparent);
   }
 
   .nav__cta {
@@ -643,7 +814,8 @@ main {
   }
 
   .ash,
-  .hero__heat {
+  .hero__heat,
+  .top-banner {
     animation: none;
   }
 
@@ -665,8 +837,14 @@ main {
     transform: none;
   }
 
-  .nav__menu {
+  .nav__menu,
+  .nav__drop-panel {
     transition: none;
+  }
+
+  .heat-cursor,
+  .erupt-flash {
+    display: none;
   }
 }
 
@@ -675,6 +853,11 @@ body.is-lite .ash {
   opacity: 0.1;
 }
 
-body.is-lite .hero__heat {
+body.is-lite .hero__heat,
+body.is-lite .top-banner {
   animation: none;
+}
+
+body.is-lite .heat-cursor {
+  opacity: 0.45;
 }

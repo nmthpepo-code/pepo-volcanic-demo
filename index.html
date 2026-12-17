@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Péter — szoftvermérnök, PEPO AI Team. Vulkanikus parallax portré.">
   <title>Péter · PEPO</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23120805' width='32' height='32'/%3E%3Cpath fill='%23ff4d00' d='M16 4 L28 28 H4 Z'/%3E%3Ccircle cx='16' cy='14' r='3' fill='%23ffd27a'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,6 +16,8 @@
 
   <canvas id="volcano" class="volcano" aria-hidden="true"></canvas>
   <div class="ash" aria-hidden="true"></div>
+  <div class="heat-cursor" id="heatCursor" aria-hidden="true"></div>
+  <div class="erupt-flash" id="eruptFlash" aria-hidden="true"></div>
 
   <div class="top-banner" role="banner">juhasz egy faszfej</div>
 
@@ -32,7 +35,26 @@
     </button>
     <nav class="nav__menu" id="navMenu" aria-label="Fő navigáció">
       <a href="#bemutatkozas" data-section="bemutatkozas">Rólam</a>
-      <a href="#projektek" data-section="projektek">Projektek</a>
+      <div class="nav__drop" id="projectsDrop">
+        <button
+          type="button"
+          class="nav__drop-btn"
+          id="projectsBtn"
+          aria-expanded="false"
+          aria-controls="projectsMenu"
+          data-section="projektek"
+        >
+          Projektek
+          <svg class="nav__chevron" viewBox="0 0 12 8" aria-hidden="true">
+            <path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="nav__drop-panel" id="projectsMenu" hidden>
+          <a href="#pepo-ai">PEPO AI Team</a>
+          <a href="#pepo-cli">PEPO CLI</a>
+          <a href="#restore">Restore &amp; backup</a>
+        </div>
+      </div>
       <a href="#kapcsolat" data-section="kapcsolat" class="nav__cta">Kapcsolat</a>
     </nav>
   </header>
@@ -101,21 +123,21 @@
       <div class="panel__inner">
         <h2>Kiemelt projektek</h2>
         <ol class="work">
-          <li>
+          <li id="pepo-ai">
             <span class="work__index">01</span>
             <div>
               <h3>PEPO AI Team</h3>
               <p>Helyi HTTP-router és Telegram-bot több AI-motorral, magyar válaszokkal.</p>
             </div>
           </li>
-          <li>
+          <li id="pepo-cli">
             <span class="work__index">02</span>
             <div>
               <h3>PEPO CLI</h3>
               <p>Terminál kliens streameléssel, előzményekkel, módváltással és csatolmányokkal.</p>
             </div>
           </li>
-          <li>
+          <li id="restore">
             <span class="work__index">03</span>
             <div>
               <h3>Restore &amp; backup</h3>
@@ -136,6 +158,10 @@
       </div>
     </section>
   </main>
+
+  <footer class="site-foot">
+    <p>PEPO · vulkanikus portré</p>
+  </footer>
 
   <button type="button" class="to-top" id="toTop" aria-label="Vissza a tetejére" hidden>↑</button>
 
